@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# Production
+build/
+dist/
+
+# Env
+.env
+.env.local
+.env*.local
+.env.production
+# Every dotenv variant Next.js may load (.env.development, .env.test, ...), except the sanitised example.
+.env*
+!.env.example
+
+# Testing
+coverage/
+playwright-report/
+test-results/
+
+# Misc
+.DS_Store
+*.pem
+npm-debug.log*
+.vscode/*
+!.vscode/extensions.json
+
+# Local DM-00 rebrand evidence and pre-edit backups (never committed)
+.dm-private/
+tsconfig.tsbuildinfo

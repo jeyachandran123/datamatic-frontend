@@ -1,0 +1,14 @@
+# pnpm settings for this single-package project (no workspaces).
+#
+# Dependency install scripts: reviewed in DM-01 and none is allowed to run.
+#   esbuild, sharp, unrs-resolver: their scripts only fetch or verify a native
+#     binary; the prebuilt platform packages in the lockfile already provide it.
+#   protobufjs: prints a version notice.
+#   @firebase/util: writes Firebase auto-configuration, which Datamatic does not use.
+# A new package with an install script stops `pnpm install` until it is reviewed here.
+allowBuilds:
+  "@firebase/util": false
+  esbuild: false
+  protobufjs: false
+  sharp: false
+  unrs-resolver: false

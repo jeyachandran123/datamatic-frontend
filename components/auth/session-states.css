@@ -1,0 +1,62 @@
+/* DM-04: the protected area's own waiting and outage states, on the DM-03 tokens. */
+.dm-session-state {
+  display: flex;
+  min-height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  padding: var(--dm-space-6);
+  background: var(--dm-canvas);
+  color: var(--dm-ink);
+  font-family: var(--dm-font);
+}
+.dm-session-wait {
+  display: inline-flex; align-items: center; gap: var(--dm-space-2);
+  font-size: var(--dm-text-sm); color: var(--dm-ink-muted);
+}
+.dm-session-card {
+  display: flex; flex-direction: column; align-items: center; gap: var(--dm-space-3);
+  max-width: 24rem;
+  text-align: center;
+}
+.dm-session-card h1 { margin: 0; font-size: var(--dm-text-lg); font-weight: 650; color: var(--dm-ink); }
+.dm-session-card p { margin: 0; font-size: var(--dm-text-sm); color: var(--dm-ink-muted); }
+.dm-session-icon { color: var(--dm-ink-muted); }
+.dm-session-retry {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--dm-space-2);
+  min-height: var(--dm-target);
+  padding: 0 var(--dm-space-5);
+  border: 0;
+  border-radius: var(--dm-radius-md);
+  background: var(--dm-action);
+  color: var(--dm-action-ink);
+  font: inherit;
+  font-size: var(--dm-text-sm);
+  font-weight: 650;
+  cursor: pointer;
+  transition: background var(--dm-duration-fast) var(--dm-ease);
+}
+.dm-session-retry:hover { background: var(--dm-action-hover); }
+.dm-session-retry:focus-visible { outline: 2px solid var(--dm-focus); outline-offset: 2px; box-shadow: var(--dm-focus-halo); }
+@media (prefers-reduced-motion: reduce) { .dm-session-retry { transition: none; } }
+
+/*
+ * DM-04A: the privacy mask. While <html data-dm-masked> is set, every child of <body> except the
+ * mask is removed from layout and from the accessibility tree (display:none), including portals
+ * such as open evidence. The mask takes pointer events even when a modal has disabled them on
+ * <body>, and sits above everything.
+ */
+[data-dm-privacy-mask] { display: none; }
+html[data-dm-masked] body > :not([data-dm-privacy-mask]) { display: none !important; }
+html[data-dm-masked] [data-dm-privacy-mask] {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--dm-space-6);
+  background: var(--dm-canvas);
+  color: var(--dm-ink);
+  font-family: var(--dm-font);
+  pointer-events: auto;
+}

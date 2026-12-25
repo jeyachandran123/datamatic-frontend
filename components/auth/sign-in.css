@@ -1,0 +1,116 @@
+/* Company sign-in (DM-04). Uses only the semantic tokens in app/datamatic-tokens.css, so it
+   matches Today in both themes: the deep-green navigation colour for the product panel, the
+   canvas and surface colours for the form, 44 px targets and one focus treatment. */
+
+.dm-signin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100dvh;
+  font-family: var(--dm-font);
+  font-size: var(--dm-text-md);
+  line-height: 1.5;
+  color: var(--dm-ink);
+  background: var(--dm-canvas);
+}
+@media (min-width: 1024px) {
+  .dm-signin { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+}
+
+.dm-signin-story {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--dm-space-8);
+  padding: clamp(24px, 6vh, 56px) clamp(32px, 5vw, 72px);
+  background: var(--dm-nav);
+  color: var(--dm-nav-ink);
+}
+@media (min-width: 1024px) { .dm-signin-story { display: flex; } }
+.dm-signin-mark { display: flex; align-items: center; gap: var(--dm-space-3); font-weight: 650; font-size: var(--dm-text-lg); }
+.dm-signin-tile {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: var(--dm-radius-md);
+  background: var(--dm-nav-active); color: var(--dm-nav-ink);
+}
+.dm-signin-headline {
+  max-width: 34rem;
+  font-family: var(--dm-font-display);
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.dm-signin-lede { margin-top: var(--dm-space-4); max-width: 30rem; color: var(--dm-nav-ink-muted); }
+.dm-signin-foot { font-size: var(--dm-text-xs); color: var(--dm-nav-ink-muted); }
+
+.dm-signin-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--dm-space-6) var(--dm-space-5) calc(var(--dm-space-8) + env(safe-area-inset-bottom));
+  background: var(--dm-surface);
+  border-left: 1px solid var(--dm-border);
+  overflow-y: auto;
+}
+.dm-signin-tools { align-self: stretch; display: flex; justify-content: space-between; align-items: center; min-height: var(--dm-target); }
+.dm-signin-tools-brand { display: flex; align-items: center; gap: var(--dm-space-2); font-weight: 650; }
+@media (min-width: 1024px) { .dm-signin-tools-brand { visibility: hidden; } }
+.dm-signin-body { margin: auto 0; width: 100%; max-width: 24rem; padding: var(--dm-space-8) 0; display: flex; flex-direction: column; gap: var(--dm-space-5); }
+
+.dm-signin-title { font-family: var(--dm-font-display); font-size: var(--dm-text-xl); font-weight: 650; letter-spacing: -0.015em; }
+.dm-signin-sub { margin-top: var(--dm-space-1); color: var(--dm-ink-muted); font-size: var(--dm-text-sm); }
+
+.dm-signin-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--dm-space-2);
+  width: 100%;
+  min-height: var(--dm-target);
+  padding: 0 var(--dm-space-4);
+  border: 0;
+  border-radius: var(--dm-radius-md);
+  background: var(--dm-action);
+  color: var(--dm-action-ink);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background var(--dm-duration-fast) var(--dm-ease);
+}
+.dm-signin-primary:hover { background: var(--dm-action-hover); }
+.dm-signin-primary[aria-disabled="true"] { cursor: progress; opacity: 0.85; }
+
+.dm-signin-steps { display: flex; flex-direction: column; gap: var(--dm-space-2); padding: 0; margin: 0; list-style: none; font-size: var(--dm-text-sm); color: var(--dm-ink-muted); }
+.dm-signin-steps li { display: flex; gap: var(--dm-space-3); align-items: flex-start; }
+.dm-signin-step-n {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: var(--dm-radius-pill);
+  background: var(--dm-surface-muted); color: var(--dm-ink); font-size: var(--dm-text-xs); font-weight: 650;
+}
+
+.dm-signin-notice {
+  display: flex; gap: var(--dm-space-3); align-items: flex-start;
+  padding: var(--dm-space-3) var(--dm-space-4);
+  border-radius: var(--dm-radius-md);
+  font-size: var(--dm-text-sm);
+  color: var(--dm-ink);
+}
+.dm-signin-notice-good { background: var(--dm-positive-soft); }
+.dm-signin-notice-info { background: var(--dm-info-soft); }
+.dm-signin-notice-bad { background: var(--dm-negative-soft); }
+.dm-signin-notice svg { flex: none; margin-top: 2px; }
+
+.dm-signin-handoff { display: flex; gap: var(--dm-space-3); align-items: center; padding: var(--dm-space-3) var(--dm-space-4); border-radius: var(--dm-radius-md); background: var(--dm-action-soft); font-size: var(--dm-text-sm); }
+
+.dm-signin-fine { font-size: var(--dm-text-xs); color: var(--dm-ink-subtle); text-align: center; }
+
+.dm-signin .dm-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--dm-target); height: var(--dm-target);
+  border-radius: var(--dm-radius-md);
+  color: var(--dm-ink-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.dm-signin .dm-icon-btn:hover { background: var(--dm-surface-muted); color: var(--dm-ink); }
+
+.dm-signin-check { border-top: 1px solid var(--dm-divider); padding-top: var(--dm-space-4); }

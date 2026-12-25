@@ -1,0 +1,1261 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════
+   Datamatic — design tokens (inherited Obsidian system v7)
+   Deep obsidian surfaces · variable-font typography · WCAG AA ·
+   restrained motion
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ─── DARK (default) ────────────────────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Canvas & surfaces — deep obsidian with a cool undertone */
+  --canvas:        #0b0b0f;
+  --surface-0:     #0f0f14;
+  --surface-1:     #14141b;
+  --surface-2:     #1a1a23;
+  --surface-3:     #21212d;
+  --surface-4:     #292937;
+  --surface-5:     #313142;
+
+  --surface-glass:   rgba(15,15,20,0.80);
+  --surface-overlay: rgba(11,11,15,0.96);
+
+  /* Borders */
+  --border-subtle:  rgba(255,255,255,0.05);
+  --border-default: rgba(255,255,255,0.09);
+  --border-strong:  rgba(255,255,255,0.15);
+  --border-focus:   rgba(99,102,241,0.65);
+
+  /* Text — WCAG AA compliant */
+  --text-primary:   #ededf4;   /* 15.4:1 on canvas */
+  --text-secondary: #a2a1bd;   /* 6.1:1 — AA */
+  --text-tertiary:  #77768f;   /* 4.5:1 — AA */
+  --text-muted:     #4e4d63;
+  --text-inverse:   #0b0b0f;
+
+  /* Accent — electric indigo → violet */
+  --accent:         #6366f1;
+  --accent-dim:     #4f46e5;
+  --accent-bright:  #818cf8;
+  --accent-glow:    #a5b4fc;
+  --accent-2:       #8b5cf6;   /* gradient partner */
+  --accent-subtle:  rgba(99,102,241,0.10);
+  --accent-border:  rgba(99,102,241,0.25);
+  --accent-gradient: linear-gradient(135deg, #6366f1 0%, #7c5cf6 100%);
+
+  /* Semantic */
+  --success:        #34d399;
+  --success-bg:     rgba(52,211,153,0.09);
+  --success-border: rgba(52,211,153,0.20);
+  --warning:        #fbbf24;
+  --warning-bg:     rgba(251,191,36,0.09);
+  --warning-border: rgba(251,191,36,0.20);
+  --danger:         #f87171;
+  --danger-bg:      rgba(248,113,113,0.09);
+  --danger-border:  rgba(248,113,113,0.20);
+  --info:           #60a5fa;
+  --info-bg:        rgba(96,165,250,0.09);
+
+  /* Shadows — layered, soft, expensive-looking */
+  --shadow-xs:  0 1px 2px rgba(0,0,0,0.35);
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.40), 0 4px 12px rgba(0,0,0,0.28);
+  --shadow-md:  0 2px 6px rgba(0,0,0,0.42), 0 10px 28px rgba(0,0,0,0.38);
+  --shadow-lg:  0 4px 12px rgba(0,0,0,0.45), 0 20px 48px rgba(0,0,0,0.48);
+  --shadow-xl:  0 8px 20px rgba(0,0,0,0.50), 0 32px 72px rgba(0,0,0,0.55);
+  --shadow-2xl: 0 48px 110px rgba(0,0,0,0.75);
+  --shadow-accent:    0 0 0 1px rgba(99,102,241,0.32), 0 6px 26px rgba(99,102,241,0.24);
+  --shadow-accent-sm: 0 0 0 1px rgba(99,102,241,0.26), 0 3px 14px rgba(99,102,241,0.18);
+
+  --scrollbar-thumb: rgba(255,255,255,0.08);
+  --scrollbar-thumb-hover: rgba(255,255,255,0.16);
+  --toast-bg: #1a1a23;
+
+  /* Sidebar specific */
+  --sidebar-bg: #0e0e13;
+  --sidebar-width: 260px;
+  --sidebar-collapsed: 54px;
+
+  /* Code surfaces */
+  --code-bg: #0c0c12;
+  --code-border: rgba(255,255,255,0.08);
+}
+
+/* ─── LIGHT ─────────────────────────────────────────────────────── */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --canvas:        #f6f6f9;
+  --surface-0:     #fbfbfd;
+  --surface-1:     #ffffff;
+  --surface-2:     #f1f1f6;
+  --surface-3:     #e9e9f1;
+  --surface-4:     #dedee9;
+  --surface-5:     #d2d2e0;
+
+  --surface-glass:   rgba(251,251,253,0.85);
+  --surface-overlay: rgba(246,246,249,0.97);
+
+  --border-subtle:  rgba(15,14,26,0.05);
+  --border-default: rgba(15,14,26,0.09);
+  --border-strong:  rgba(15,14,26,0.16);
+  --border-focus:   rgba(79,70,229,0.55);
+
+  --text-primary:   #14131f;
+  --text-secondary: #45445f;
+  --text-tertiary:  #6f6e88;
+  --text-muted:     #a3a2ba;
+  --text-inverse:   #f6f6f9;
+
+  --accent:         #4f46e5;
+  --accent-dim:     #4338ca;
+  --accent-bright:  #6366f1;
+  --accent-glow:    #4f46e5;
+  --accent-2:       #7c3aed;
+  --accent-subtle:  rgba(79,70,229,0.07);
+  --accent-border:  rgba(79,70,229,0.20);
+  --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #6d28d9 100%);
+
+  --success:        #059669;
+  --success-bg:     rgba(5,150,105,0.08);
+  --success-border: rgba(5,150,105,0.18);
+  --warning:        #d97706;
+  --warning-bg:     rgba(217,119,6,0.08);
+  --warning-border: rgba(217,119,6,0.18);
+  --danger:         #dc2626;
+  --danger-bg:      rgba(220,38,38,0.06);
+  --danger-border:  rgba(220,38,38,0.18);
+  --info:           #2563eb;
+  --info-bg:        rgba(37,99,235,0.08);
+
+  --shadow-xs:  0 1px 2px rgba(20,19,31,0.05);
+  --shadow-sm:  0 1px 3px rgba(20,19,31,0.06), 0 4px 12px rgba(20,19,31,0.05);
+  --shadow-md:  0 2px 6px rgba(20,19,31,0.06), 0 10px 28px rgba(20,19,31,0.07);
+  --shadow-lg:  0 4px 12px rgba(20,19,31,0.07), 0 20px 48px rgba(20,19,31,0.09);
+  --shadow-xl:  0 8px 20px rgba(20,19,31,0.08), 0 32px 72px rgba(20,19,31,0.11);
+  --shadow-2xl: 0 48px 110px rgba(20,19,31,0.16);
+  --shadow-accent:    0 0 0 1px rgba(79,70,229,0.22), 0 6px 24px rgba(79,70,229,0.13);
+  --shadow-accent-sm: 0 0 0 1px rgba(79,70,229,0.18), 0 3px 12px rgba(79,70,229,0.10);
+
+  --scrollbar-thumb: rgba(15,14,26,0.12);
+  --scrollbar-thumb-hover: rgba(15,14,26,0.22);
+  --toast-bg: #ffffff;
+
+  --sidebar-bg: #fbfbfd;
+
+  --code-bg: #f7f8fa;
+  --code-border: rgba(15,14,26,0.09);
+}
+
+/* ─── TAILWIND v4 THEME BRIDGE ──────────────────────────────────── */
+@theme {
+  --font-family-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace;
+
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   10px;
+  --radius-xl:   14px;
+  --radius-2xl:  18px;
+  --radius-3xl:  24px;
+  --radius-pill: 9999px;
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-expo:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast:  80ms;
+  --duration-base:  160ms;
+  --duration-slow:  280ms;
+  --duration-xslow: 500ms;
+
+  --color-canvas:          var(--canvas);
+  --color-surface-0:       var(--surface-0);
+  --color-surface-1:       var(--surface-1);
+  --color-surface-2:       var(--surface-2);
+  --color-surface-3:       var(--surface-3);
+  --color-surface-4:       var(--surface-4);
+  --color-surface:         var(--surface-1);
+  --color-border:          var(--border-default);
+  --color-border-subtle:   var(--border-subtle);
+  --color-border-strong:   var(--border-strong);
+  --color-text-primary:    var(--text-primary);
+  --color-text-secondary:  var(--text-secondary);
+  --color-text-tertiary:   var(--text-tertiary);
+  --color-text-disabled:   var(--text-muted);
+  --color-text-inverse:    var(--text-inverse);
+  --color-signal:          var(--accent);
+  --color-signal-dim:      var(--accent-dim);
+  --color-signal-bright:   var(--accent-bright);
+  --color-signal-subtle:   var(--accent-subtle);
+  --color-signal-border:   var(--accent-border);
+  --color-add:             var(--success);
+  --color-add-bg:          var(--success-bg);
+  --color-remove:          var(--danger);
+  --color-remove-bg:       var(--danger-bg);
+  --color-warning:         var(--warning);
+  --color-warning-bg:      var(--warning-bg);
+  --color-info:            var(--info);
+  --color-info-bg:         var(--info-bg);
+  --color-status-ready:    var(--success);
+  --color-status-indexing: var(--warning);
+  --color-status-error:    var(--danger);
+  --color-status-pending:  var(--text-tertiary);
+}
+
+/* ─── BASE ──────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--text-primary);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    font-feature-settings: "cv01","cv02","cv03","cv04","ss01","kern";
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* Cool ambient glow — barely-there, premium */
+    background-image:
+      radial-gradient(ellipse 65% 50% at 8% 0%,    rgba(99,102,241,0.09) 0%, transparent 55%),
+      radial-gradient(ellipse 45% 40% at 96% 100%, rgba(139,92,246,0.06) 0%, transparent 55%);
+    background-attachment: fixed;
+  }
+
+  html[data-theme="light"] body {
+    background-image:
+      radial-gradient(ellipse 65% 50% at 8% 0%,    rgba(79,70,229,0.045) 0%, transparent 55%),
+      radial-gradient(ellipse 45% 40% at 96% 100%, rgba(109,40,217,0.03) 0%, transparent 55%);
+  }
+
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  code, pre, kbd, samp {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace;
+    font-feature-settings: normal;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: rgba(99,102,241,0.28);
+    color: var(--text-primary);
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+  ::-webkit-scrollbar-corner { background: transparent; }
+}
+
+/* ─── UTILITIES ─────────────────────────────────────────────────── */
+@layer utilities {
+
+  .text-gradient {
+    background: linear-gradient(135deg, var(--accent-glow) 0%, var(--accent-bright) 50%, #c4b5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass {
+    background: var(--surface-glass);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+  }
+
+  .glass-heavy {
+    background: var(--surface-overlay);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+  }
+
+  /* Keyboard hint chip */
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 5px;
+    background: var(--surface-3);
+    border: 1px solid var(--border-default);
+    border-bottom-width: 2px;
+    color: var(--text-tertiary);
+    font-family: var(--font-family-sans);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  /* ── Keyframes ── */
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-up { animation: fade-up 320ms cubic-bezier(0.16,1,0.3,1) both; }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  .animate-fade-in    { animation: fade-in 200ms ease both; }
+  .animate-fade-in-up { animation: fade-up 320ms cubic-bezier(0.16,1,0.3,1) both; }
+
+  @keyframes scale-up {
+    from { opacity: 0; transform: scale(0.96) translateY(4px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .animate-scale-up { animation: scale-up 180ms cubic-bezier(0.16,1,0.3,1) both; }
+  .animate-scale-in { animation: scale-up 180ms cubic-bezier(0.16,1,0.3,1) both; }
+
+  @keyframes scale-up-from-bottom {
+    from { opacity: 0; transform: scale(0.96) translateY(6px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .animate-scale-up-bottom { animation: scale-up-from-bottom 170ms cubic-bezier(0.16,1,0.3,1) both; }
+
+  @keyframes slide-in-left {
+    from { opacity: 0; transform: translateX(-8px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  .animate-slide-in-left { animation: slide-in-left 200ms cubic-bezier(0.16,1,0.3,1) both; }
+
+  /* A panel that travels its own width — the mobile nav drawer. slide-in-left
+     above is an 8px nudge for small elements; at 320px it reads as a shimmy. */
+  @keyframes drawer-in {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(0); }
+  }
+  .animate-drawer-in { animation: drawer-in 240ms cubic-bezier(0.16,1,0.3,1) both; }
+
+  /* The same idea from the bottom edge, for panels that belong at thumb height. */
+  @keyframes sheet-up {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+  }
+  .animate-sheet-up { animation: sheet-up 260ms cubic-bezier(0.16,1,0.3,1) both; }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.30; }
+  }
+  .animate-signal-pulse { animation: pulse-glow 2s ease-in-out infinite; }
+
+  /* Indeterminate progress (repo indexing before totals are known) */
+  @keyframes indeterminate {
+    0%   { transform: translateX(-100%); width: 40%; }
+    50%  { transform: translateX(60%);  width: 40%; }
+    100% { transform: translateX(200%); width: 40%; }
+  }
+
+  /* Loading skeleton sweep */
+  @keyframes shimmer {
+    0%   { background-position: -600px 0; }
+    100% { background-position:  600px 0; }
+  }
+  .animate-shimmer {
+    background: linear-gradient(90deg, var(--surface-1) 0%, var(--surface-3) 40%, var(--surface-1) 80%);
+    background-size: 1200px 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+  .animate-cursor { animation: blink 1s step-end infinite; }
+
+  @keyframes bounce-dot {
+    0%, 80%, 100% { transform: scale(0.5); opacity: 0.3; }
+    40%            { transform: scale(1);   opacity: 1; }
+  }
+  .animate-typing-dot { animation: bounce-dot 1.4s ease-in-out infinite; }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  .animate-spin-slow { animation: spin-slow 3s linear infinite; }
+
+  @keyframes orb-drift {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    33%       { transform: translate(24px,-16px) scale(1.03); }
+    66%       { transform: translate(-16px,12px) scale(0.98); }
+  }
+  .animate-orb      { animation: orb-drift 22s ease-in-out infinite; }
+  .animate-orb-slow { animation: orb-drift 30s ease-in-out infinite reverse; }
+
+  @keyframes stream-bar {
+    0%   { transform: scaleX(0); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: scaleX(1); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ─── COMPONENT PRIMITIVES ──────────────────────────────────────── */
+
+/* Cards */
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-sm);
+  border-radius: 16px;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Hover-revealed accent line on cards (used by repo-card) */
+.card-accent-line {
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.card:hover .card-accent-line { opacity: 1; }
+
+.tile {
+  background: var(--surface-1);
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  transition: background 130ms ease, border-color 130ms ease, box-shadow 130ms ease, transform 130ms ease;
+}
+.tile:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.tile:active { transform: translateY(0); }
+
+/* Buttons */
+.ghost-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  border-radius: 10px;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+.ghost-btn:hover:not(:disabled) {
+  background: var(--surface-3);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+}
+.ghost-btn:disabled { opacity: 0.40; cursor: not-allowed; }
+
+.signal-btn {
+  background: var(--accent-gradient);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.14) inset, var(--shadow-accent-sm);
+  color: #fff;
+  border-radius: 10px;
+  transition: filter 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+}
+.signal-btn:hover:not(:disabled) {
+  filter: brightness(1.09);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.18) inset, var(--shadow-accent);
+  transform: translateY(-1px);
+}
+.signal-btn:active:not(:disabled) { transform: translateY(0); filter: brightness(0.96); }
+.signal-btn:disabled { opacity: 0.50; cursor: not-allowed; }
+
+/* Icon-only interactive button (hover surface + color lift) */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: var(--text-muted);
+  transition: background 120ms ease, color 120ms ease;
+}
+.icon-btn:hover {
+  background: var(--surface-3);
+  color: var(--text-primary);
+}
+.icon-btn.danger:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* ── Meridian interactive-state utilities ─────────────────────────────
+   CSS-state driven (hover + focus parity). These replace the legacy
+   onMouseEnter/onMouseLeave JS styling pattern everywhere. */
+
+/* Quiet text link: tertiary → primary */
+.link-quiet { color: var(--text-tertiary); transition: color 120ms ease; }
+.link-quiet:hover, .link-quiet:focus-visible { color: var(--text-primary); }
+
+/* Accent text link: glow → bright */
+.link-accent { color: var(--accent-glow); transition: color 120ms ease; }
+.link-accent:hover, .link-accent:focus-visible { color: var(--accent-bright); }
+
+/* Interactive chip: neutral surface → accent tint (citations, context pills) */
+.chip-interactive {
+  background: var(--surface-2);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  transition: background 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+.chip-interactive:hover, .chip-interactive:focus-visible {
+  background: var(--accent-subtle);
+  border-color: var(--accent-border);
+  color: var(--text-primary);
+}
+
+/* Neutral interactive element: transparent → surface lift */
+.hover-surface { transition: background 120ms ease, color 120ms ease; }
+.hover-surface:hover, .hover-surface:focus-visible { background: var(--surface-3); color: var(--text-primary); }
+
+/* Raised ghost surface (e.g. OAuth buttons): surface-2 → surface-3 */
+.ghost-raise {
+  background: var(--surface-2);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  transition: background 130ms ease, border-color 130ms ease;
+}
+.ghost-raise:hover:not(:disabled), .ghost-raise:focus-visible {
+  background: var(--surface-3);
+  border-color: var(--border-strong);
+}
+
+/* ── V2 command palette (cmdk) ── */
+.cmdk-overlay {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(6px);
+  animation: fade-in 150ms ease both;
+}
+.cmdk-content {
+  /* Centred with margins, not transform: the scale-up animation below sets
+     transform too, and with fill-mode "both" its end state (scale(1)) replaced
+     translateX(-50%) — leaving the palette's left edge at the middle of the screen. */
+  position: fixed; left: 0; right: 0; margin-inline: auto; top: 16%;
+  z-index: 61; width: min(560px, calc(100vw - 32px));
+  background: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: var(--shadow-2xl);
+  overflow: hidden;
+  animation: scale-up 160ms cubic-bezier(0.16,1,0.3,1) both;
+}
+.cmdk-inputwrap {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.cmdk-input {
+  flex: 1; background: transparent; border: none; outline: none;
+  font-size: 14px; color: var(--text-primary);
+  font-family: var(--font-family-sans);
+  letter-spacing: -0.01em;
+}
+.cmdk-input::placeholder { color: var(--text-muted); }
+.cmdk-scoperow {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: auto;
+}
+.cmdk-scopelabel {
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--text-muted); flex-shrink: 0;
+}
+.cmdk-scopechip {
+  font-size: 11px; padding: 2px 9px; border-radius: 9999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-default);
+  color: var(--text-tertiary);
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+  flex-shrink: 0;
+}
+.cmdk-scopechip:hover, .cmdk-scopechip:focus-visible { border-color: var(--border-strong); color: var(--text-primary); }
+.cmdk-scopechip.active {
+  background: var(--accent-subtle);
+  border-color: var(--accent-border);
+  color: var(--accent-glow);
+}
+/* 340px of results plus the input, scope row and footer overflows a phone held
+   sideways — roughly 500px of chrome against a 390px viewport. Bounded by the
+   viewport as well as by a fixed height, it fits either way round. */
+.cmdk-list { max-height: min(340px, 45dvh); overflow-y: auto; padding: 6px; }
+@media (max-height: 620px) {
+  .cmdk-content { top: 8px; }
+}
+.cmdk-empty { padding: 24px 16px; text-align: center; font-size: 13px; color: var(--text-muted); }
+.cmdk-group [cmdk-group-heading] {
+  padding: 8px 10px 4px;
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+.cmdk-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px; border-radius: 10px;
+  font-size: 13px; color: var(--text-secondary);
+  cursor: pointer;
+}
+.cmdk-item[data-selected="true"] { background: var(--surface-3); color: var(--text-primary); }
+.cmdk-footer {
+  display: flex; align-items: center; gap: 14px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 11px; color: var(--text-muted);
+  background: var(--surface-2);
+}
+
+/* ── V2 shell: icon rail ── */
+.rail-item-wrap { display: inline-flex; border-radius: 10px; }
+.rail-item-wrap:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+.rail-item {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 10px;
+  color: var(--text-tertiary);
+  transition: background 120ms ease, color 120ms ease;
+}
+.rail-item-wrap:hover .rail-item:not(.active) { background: var(--surface-3); color: var(--text-primary); }
+.rail-item.active {
+  background: var(--accent-subtle);
+  color: var(--accent-bright);
+  box-shadow: inset 0 0 0 1px var(--accent-border);
+}
+
+/* Pinned-open state for icon triggers (dropdown anchors) */
+.icon-btn.open { background: var(--surface-3); color: var(--text-primary); }
+
+/* Composer menu trigger with a text label */
+.menu-trigger { color: var(--text-secondary); transition: background 120ms ease, color 120ms ease; }
+.menu-trigger:hover, .menu-trigger:focus-visible, .menu-trigger.open {
+  background: var(--surface-3);
+  color: var(--text-primary);
+}
+
+/* Dropdown menu row */
+.menu-item { color: var(--text-secondary); transition: background 100ms ease, color 100ms ease; }
+.menu-item:hover, .menu-item:focus-visible { background: var(--surface-3); color: var(--text-primary); }
+
+/* Icon that warns on hover (stop streaming) */
+.hover-danger { color: var(--text-secondary); transition: color 120ms ease; }
+.hover-danger:hover, .hover-danger:focus-visible { color: var(--danger); }
+
+/* Composer send button lift */
+.send-btn { transition: filter 120ms ease, transform 120ms ease, opacity 120ms ease; }
+.send-btn:hover:not(:disabled) { filter: brightness(1.10); transform: translateY(-1px); }
+.send-btn:active:not(:disabled) { transform: translateY(0); }
+
+/* Quiet link that warms to accent (e.g. "View details") */
+.link-quiet-accent { color: var(--text-tertiary); transition: color 120ms ease; }
+.link-quiet-accent:hover, .link-quiet-accent:focus-visible { color: var(--accent-glow); }
+
+/* Solid destructive button */
+.danger-btn {
+  background: var(--danger);
+  color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.12);
+  transition: filter 120ms ease;
+}
+.danger-btn:hover:not(:disabled) { filter: brightness(1.1); }
+.danger-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Quick-action tile with per-instance accent, fed via CSS custom props:
+   style={{ "--qa-bg": …, "--qa-border": …, "--qa-glow": … }} */
+.quick-action {
+  background: var(--surface-1);
+  border: 1px solid var(--border-default);
+  transition: background 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+.quick-action:hover, .quick-action:focus-visible {
+  background: var(--qa-bg);
+  border-color: var(--qa-border);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--qa-glow), var(--shadow-md);
+}
+
+/* Standard focus ring — keyboard parity for every interactive class */
+.link-quiet-accent:focus-visible,
+.danger-btn:focus-visible,
+.quick-action:focus-visible,
+.link-quiet:focus-visible,
+.link-accent:focus-visible,
+.chip-interactive:focus-visible,
+.hover-surface:focus-visible,
+.ghost-raise:focus-visible,
+.icon-btn:focus-visible,
+.ghost-btn:focus-visible,
+.signal-btn:focus-visible,
+.conv-item:focus-visible,
+.sidebar-nav-item:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+
+/* Inputs */
+.auth-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: var(--font-family-sans);
+  color: var(--text-primary);
+  background: var(--surface-2);
+  border: 1px solid var(--border-default);
+  outline: none;
+  transition: border-color 140ms, background 140ms, box-shadow 140ms;
+  letter-spacing: -0.01em;
+}
+.auth-input::placeholder { color: var(--text-muted); }
+/* Show-password toggle: the ring sits inside the field so it is never clipped or confused with the field's own focus. */
+.password-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 8px; }
+.auth-input:hover { background: var(--surface-3); border-color: var(--border-strong); }
+.auth-input:focus {
+  background: var(--surface-2);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.13);
+}
+
+.dialog-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: var(--font-family-sans);
+  color: var(--text-primary);
+  background: var(--surface-2);
+  border: 1px solid var(--border-default);
+  outline: none;
+  transition: border-color 140ms, background 140ms, box-shadow 140ms;
+}
+.dialog-input::placeholder { color: var(--text-muted); }
+.dialog-input:hover { border-color: var(--border-strong); }
+.dialog-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.10);
+}
+
+/* The chat composer. Its size lives here rather than in a utility class so the
+   coarse-pointer block below can raise it to 16px — Safari zooms the page in on
+   any focused field smaller than that, which shunts the layout sideways. */
+.composer-input { font-size: 14px; }
+
+/* Page header */
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  /* 32px of side padding is a fifth of a phone screen; desktop keeps it. */
+  padding: 14px 16px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+@media (min-width: 768px) {
+  .page-header { padding: 18px 32px; }
+}
+
+/* ── Touch targets ────────────────────────────────────────────────
+   Keyed to the pointer, not the viewport: a tablet driven by a trackpad
+   keeps the tight desktop sizing, while anything touched gets controls a
+   thumb can actually hit. 44px is the floor Apple and Google both publish.
+   16px inputs are not a style choice — Safari zooms the page in on any
+   focused field below that, which shunts the layout sideways. */
+@media (pointer: coarse) {
+  .icon-btn { min-width: 44px; min-height: 44px; }
+  /* Every <Button> carries this, so the floor applies to `sm` and `icon-sm`
+     too — they are 28px tall, which no thumb can hit reliably. */
+  .touch-target { min-width: 44px; min-height: 44px; }
+  .rail-item { width: 44px; height: 44px; }
+  .auth-input, .dialog-input { height: 44px; font-size: 16px; }
+  .cmdk-input { font-size: 16px; }
+  .composer-input { font-size: 16px; }
+  .cmdk-item { padding: 12px 10px; }
+  .menu-item { padding-top: 10px; padding-bottom: 10px; }
+}
+
+/* Status badge */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Code block */
+.code-block {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  margin: 0.9em 0;
+}
+
+/* ─── SIDEBAR SPECIFICS ─────────────────────────────────────────── */
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  transition: background 120ms ease, color 120ms ease;
+  cursor: pointer;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.sidebar-nav-item:hover {
+  background: var(--surface-2);
+  color: var(--text-secondary);
+}
+.sidebar-nav-item.active {
+  background: var(--accent-subtle);
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--accent-border);
+}
+
+/* Section label inside the sidebar (Pinned / Today / Yesterday …) */
+.sidebar-section-label {
+  padding: 10px 12px 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+/* Conversation row */
+.conv-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 9px;
+  text-align: left;
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition: background 110ms ease, color 110ms ease;
+  cursor: pointer;
+}
+.conv-item:hover {
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+.conv-item.active {
+  background: var(--surface-2);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* ─── CHAT SPECIFICS ────────────────────────────────────────────── */
+.user-bubble {
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  border-bottom-right-radius: 4px;
+  color: var(--text-primary);
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.assistant-content {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--text-primary);
+}
+
+/* ─── PROSE OVERRIDES — world-class response rendering ──────────── */
+.assistant-content h1,
+.assistant-content h2,
+.assistant-content h3,
+.assistant-content h4 {
+  color: var(--text-primary);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+.assistant-content h1 { font-size: 20px; }
+.assistant-content h2 {
+  font-size: 16.5px;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.assistant-content h3 { font-size: 15px; }
+.assistant-content h4 { font-size: 14px; color: var(--text-secondary); }
+
+/* First heading needs no top margin */
+.assistant-content > *:first-child { margin-top: 0 !important; }
+.assistant-content > *:last-child  { margin-bottom: 0 !important; }
+
+/* Paragraphs */
+.assistant-content p {
+  margin: 0.65em 0;
+  line-height: 1.78;
+  color: var(--text-primary);
+}
+
+/* Links */
+.assistant-content a {
+  color: var(--accent-bright);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-border);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 120ms ease;
+}
+.assistant-content a:hover { text-decoration-color: var(--accent-bright); }
+
+/* Bullet & numbered lists — clean, standard markers */
+.assistant-content ul,
+.assistant-content ol {
+  margin: 0.55em 0;
+  padding-left: 1.45em;
+}
+.assistant-content li {
+  margin: 0.32em 0;
+  line-height: 1.72;
+  color: var(--text-primary);
+  padding-left: 0.15em;
+}
+.assistant-content li::marker {
+  color: var(--text-tertiary);
+}
+.assistant-content ol > li::marker {
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+/* Nested lists */
+.assistant-content li > ul,
+.assistant-content li > ol {
+  margin: 0.2em 0;
+}
+
+/* Blockquotes — key insights */
+.assistant-content blockquote {
+  margin: 1em 0;
+  padding: 0.75em 1.1em;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-subtle);
+  border-radius: 0 10px 10px 0;
+  color: var(--text-secondary);
+  font-style: normal;
+  font-size: 13.5px;
+  line-height: 1.72;
+}
+.assistant-content blockquote p { margin: 0.2em 0; color: inherit; }
+
+/* Bold — key terms */
+.assistant-content strong {
+  color: var(--text-primary);
+  font-weight: 620;
+}
+
+/* Horizontal rule */
+.assistant-content hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-default) 15%, var(--border-default) 85%, transparent);
+  margin: 1.6em 0;
+}
+
+/* Tables — soft-rounded container, zebra rows */
+.assistant-content table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1em 0;
+  font-size: 13px;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.assistant-content th {
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--border-default);
+  text-align: left;
+}
+.assistant-content th + th,
+.assistant-content td + td { border-left: 1px solid var(--border-subtle); }
+.assistant-content td {
+  padding: 8px 13px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  vertical-align: top;
+  line-height: 1.65;
+}
+.assistant-content tr:last-child td { border-bottom: none; }
+.assistant-content tr:nth-child(even) td {
+  background: var(--surface-0);
+}
+
+/* Inline code */
+.assistant-content code:not(pre code) {
+  background: var(--accent-subtle);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-glow);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-size: 12.5px;
+  font-family: var(--font-family-mono);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+html[data-theme="light"] .assistant-content code:not(pre code) {
+  color: var(--accent-dim);
+}
+
+/* Images in responses */
+.assistant-content img {
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border-default);
+}
+
+/* Thinking indicator */
+@keyframes thinking-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50%       { opacity: 1;   transform: scale(1); }
+}
+.thinking-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  animation: thinking-pulse 1.4s ease-in-out infinite;
+}
+.thinking-dot:nth-child(2) { animation-delay: 0.2s; }
+.thinking-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* ─── Voice agent ───────────────────────────────────────────────────
+   The orb is the one loud thing on this screen. Everything else stays quiet,
+   and the whole stack always fits the window: the orb takes what height is left. */
+.voice-agent-btn {
+  background: var(--accent-gradient);
+  box-shadow: var(--shadow-accent-sm), inset 0 1px 0 rgba(255,255,255,0.15);
+  color: #fff;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.voice-agent-btn:hover:not(:disabled) { transform: scale(1.06); box-shadow: var(--shadow-accent); }
+.voice-agent-btn:active:not(:disabled) { transform: scale(0.96); }
+
+.voice-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100dvh;
+  overflow: hidden;
+  padding: 28px 20px max(24px, env(safe-area-inset-bottom));
+  background: var(--canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+/* A size container: the canvas is sized from whichever of width or height is tighter. */
+.voice-stage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  container-type: size;
+  --orb-energy: 0;
+}
+/* The canvas is far larger than the orb, and clear, so no fold or stray dot ever
+   meets its edge. It may run behind the text and is never in the way of a tap. */
+.voice-orb {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(158cqmin, 1240px);
+  height: min(158cqmin, 1240px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.voice-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(120cqmin, 780px);
+  height: min(120cqmin, 780px);
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, var(--accent-subtle), transparent);
+  opacity: calc(0.55 + var(--orb-energy) * 1.1);
+  transform: translate(-50%, -50%) scale(calc(0.94 + var(--orb-energy) * 0.16));
+}
+
+.voice-words {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: min(100%, 62ch);
+  /* Reserved up front, so the orb never resizes as a caption grows. */
+  height: calc(20px + 6px + 16.5px * 1.55 * 3);
+  margin-top: 8px;
+}
+.voice-status {
+  height: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+.voice-caption {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  max-height: calc(16.5px * 1.55 * 3);
+  overflow: hidden;
+  text-align: center;
+  text-wrap: pretty;
+  font-family: var(--font-sans), "Nirmala UI", "Noto Sans Tamil", sans-serif;
+  font-size: 16.5px;
+  line-height: 1.55;
+  letter-spacing: -0.008em;
+  transition: color 0.2s ease;
+}
+/* Once a reply fills the box, words roll upward and fade out at the top. */
+.voice-caption[data-long] {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 34%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 34%);
+}
+.voice-caption[data-from="assistant"] { color: var(--text-primary); }
+.voice-caption[data-from="you"] { color: var(--text-secondary); }
+
+.voice-problem {
+  width: 100%;
+  text-align: center;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.voice-problem-title { color: var(--text-primary); font-size: 16.5px; font-weight: 550; margin-bottom: 2px; }
+
+/* One quiet dock instead of three separate circles. */
+.voice-dock {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 18px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-md);
+}
+.voice-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.voice-control:hover { background: var(--surface-3); color: var(--text-primary); }
+.voice-control[data-active] { background: var(--text-primary); color: var(--text-inverse); }
+.voice-dock-rule { width: 1px; height: 22px; margin: 0 6px; background: var(--border-default); }
+.voice-end {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 18px 0 14px;
+  border-radius: 22px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 550;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.voice-end:hover { background: var(--danger); color: var(--text-inverse); }
+.voice-action {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 22px;
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  font-size: 14px;
+  font-weight: 550;
+}
+.voice-action-quiet { background: transparent; color: var(--text-secondary); }
+.voice-action-quiet:hover { color: var(--text-primary); }
+.voice-screen button:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+
+@media (max-height: 560px) {
+  .voice-caption { max-height: calc(15px * 1.5 * 2); font-size: 15px; }
+  .voice-words { gap: 4px; height: calc(20px + 4px + 15px * 1.5 * 2); }
+  .voice-dock { margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voice-glow { transform: translate(-50%, -50%); }
+}
+.voice-dock-plain { background: transparent; border-color: transparent; box-shadow: none; gap: 8px; }

@@ -1,0 +1,87 @@
+/* Workflow health (DM-05A). Reuses Today's frame and Setup's parts, and only the semantic
+   tokens in app/datamatic-tokens.css. The one new shape is the path: the parts an update
+   passes, in order, joined by a line that breaks where a part is down. */
+
+.wf-tabular { font-variant-numeric: tabular-nums lining-nums; }
+.wf-measure { max-width: 60ch; }
+.wf-strong { color: var(--dm-ink); font-weight: 700; }
+.wf-fresh { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dm-space-2) var(--dm-space-4); }
+.dm-wf .dm-section { scroll-margin-top: 84px; }
+.dm-wf .dm-link { text-decoration-color: currentColor; }
+
+/* ── runtime ─────────────────────────────────────────────────────── */
+.wf-runtime { display: grid; gap: var(--dm-space-5); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .wf-runtime { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } }
+.wf-verdict { display: flex; flex-direction: column; align-items: flex-start; gap: var(--dm-space-2); }
+.wf-verdict-title { font-family: var(--dm-font-display); font-size: var(--dm-text-xl); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin: 0; }
+.wf-facts { margin: 0; display: grid; gap: var(--dm-space-3); }
+.wf-facts dt { font-size: var(--dm-text-xs); color: var(--dm-ink-subtle); }
+.wf-facts dd { margin: 0; font-size: var(--dm-text-sm); font-weight: 600; overflow-wrap: anywhere; }
+.wf-facts dd .dm-muted { font-weight: 400; }
+
+.wf-path-wrap { border-top: 1px solid var(--dm-divider); padding: var(--dm-space-4) var(--dm-space-5) var(--dm-space-5); }
+.wf-path { list-style: none; margin: var(--dm-space-3) 0 0; padding: 0; display: flex; flex-direction: column; }
+.wf-part { --wf-line: var(--dm-positive); position: relative; display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: var(--dm-space-3); padding-bottom: var(--dm-space-4); }
+.wf-part[data-state="down"] { --wf-line: var(--dm-negative); }
+.wf-part[data-state="stale"] { --wf-line: var(--dm-warning); }
+/* Figures from an earlier read: the line loses its colour, the words keep what was true then. */
+[data-old="true"] .wf-part { --wf-line: var(--dm-ink-muted); }
+.wf-node { width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; background: var(--wf-line); }
+.wf-part[data-state="down"] .wf-node { border-radius: 3px; }
+.wf-part[data-state="stale"] .wf-node { background: var(--dm-surface); border: 3px solid var(--wf-line); }
+/* The join to the next part, drawn in this part's colour: solid when it is up, broken when not. */
+.wf-part:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 22px; bottom: 0; border-left: 2px solid var(--wf-line); }
+.wf-part:not([data-state="up"]):not(:last-child)::after { border-left-style: dashed; }
+.wf-part-text { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.wf-part-name { font-size: var(--dm-text-sm); font-weight: 680; }
+.wf-part-state { margin: 3px 0; }
+/* Upright, a part's state sits beside its name, so the whole path fits one phone screen. */
+@media (max-width: 1199px) {
+  .wf-part-text { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--dm-space-3); }
+  .wf-part-text > * { grid-column: 1 / -1; }
+  .wf-part-name { grid-column: 1; }
+  .wf-part-state { grid-column: 2; grid-row: 1; margin: -3px 0 0; }
+}
+@media (min-width: 1200px) {
+  .wf-path { flex-direction: row; }
+  .wf-part { flex: 1 1 0; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--dm-space-2); padding: 0 var(--dm-space-3) 0 0; }
+  .wf-node { margin-top: 0; }
+  .wf-part:not(:last-child)::after { left: 18px; right: 4px; top: 6px; bottom: auto; border-left: 0; border-top: 2px solid var(--wf-line); }
+  .wf-part:not([data-state="up"]):not(:last-child)::after { border-top-style: dashed; }
+}
+.wf-roundtrip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dm-space-2) var(--dm-space-3); margin-top: var(--dm-space-4); padding-top: var(--dm-space-4); border-top: 1px solid var(--dm-divider); }
+.wf-roundtrip p { margin: 0; flex: 1 1 14rem; min-width: 0; }
+
+/* ── queue ───────────────────────────────────────────────────────── */
+.wf-queue { display: grid; gap: var(--dm-space-5); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .wf-queue { grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); } }
+.wf-waiting p { margin: 0; }
+.wf-counts { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--dm-space-8); }
+@media (min-width: 560px) { .wf-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wf-counts > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--dm-space-3); padding: var(--dm-space-2) 0; border-top: 1px solid var(--dm-divider); }
+.wf-counts dt { font-size: var(--dm-text-sm); color: var(--dm-ink-muted); min-width: 0; overflow-wrap: anywhere; }
+.wf-counts dd { margin: 0; font-size: var(--dm-text-md); font-weight: 700; }
+.wf-counts [data-tone] dt { color: var(--dm-ink); font-weight: 600; }
+.wf-counts [data-tone="bad"] dd { color: var(--dm-negative); }
+.wf-counts [data-tone="warn"] dd { color: var(--dm-warning); }
+
+/* ── messages ────────────────────────────────────────────────────── */
+.wf-chip { min-height: 36px; }
+@media (pointer: coarse) { .wf-chip { min-height: var(--dm-target); } }
+.wf-row-state { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+@media (max-width: 559px) { .wf-cells { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1024px) { .wf-cells { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.4fr) minmax(0, 1fr); } }
+.wf-row-when { flex: 0 1 auto; }
+.dm-wf .dm-state-badge { white-space: normal; padding-block: 2px; }
+
+/* ── the panel ───────────────────────────────────────────────────── */
+.wf-job-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--dm-space-2); }
+.wf-job-head p { margin: 0; }
+.wf-job-title { font-family: var(--dm-font-display); font-size: var(--dm-text-xl); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+.wf-timeline { list-style: none; margin: 0; padding: 0; }
+.wf-timeline > li { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 0 0 var(--dm-space-4) var(--dm-space-5); }
+.wf-timeline > li::before { content: ""; position: absolute; left: 0; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--dm-ink-subtle); }
+.wf-timeline > li:not(:last-child)::after { content: ""; position: absolute; left: 4px; top: 18px; bottom: -3px; border-left: 1px solid var(--dm-border-strong); }
+.wf-timeline-title { font-size: var(--dm-text-sm); font-weight: 650; }
+
+@media (max-height: 500px) { .dm-wf .dm-section { scroll-margin-top: var(--dm-space-4); } }

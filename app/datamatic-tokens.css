@@ -1,0 +1,185 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Datamatic semantic tokens (DM-03)
+
+   One set of names, two themes. Components use only these names, never raw
+   colours, so the light and dark themes stay in step. Text pairs are chosen
+   for WCAG 2.2 AA: body text at least 4.5:1 on its surface, large text,
+   icons, focus rings and chart marks at least 3:1.
+
+   Fonts: DM Sans or Inter when the device has them installed, else the
+   system UI face. Nothing is downloaded.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root,
+[data-theme="light"] {
+  --dm-canvas: #f7f9f6;
+  --dm-surface: #ffffff;
+  --dm-surface-muted: #eef3ef;
+  --dm-surface-sunken: #e6ede8;
+  --dm-overlay: rgba(16, 37, 33, 0.42);
+
+  --dm-ink: #162f2c;
+  --dm-ink-muted: #3f5753;
+  --dm-ink-subtle: #536a66;
+  --dm-ink-inverse: #ffffff;
+
+  --dm-nav: #103b34;
+  --dm-nav-ink: #f1f8f4;
+  --dm-nav-ink-muted: #b4cec5;
+  --dm-nav-active: rgba(255, 255, 255, 0.12);
+  --dm-nav-hover: rgba(255, 255, 255, 0.07);
+  --dm-nav-border: rgba(255, 255, 255, 0.1);
+
+  --dm-action: #006854;
+  --dm-action-hover: #00594a;
+  --dm-action-ink: #ffffff;
+  --dm-action-soft: #e1f0ea;
+  --dm-link: #006854;
+
+  --dm-positive: #006854;
+  --dm-positive-soft: #ddf1e8;
+  --dm-negative: #b42318;
+  --dm-negative-soft: #fdecea;
+  --dm-warning: #7a4f00;
+  --dm-warning-soft: #fbf0d9;
+  --dm-info-soft: #e7eef3;
+
+  --dm-border: #d9e2dd;
+  --dm-border-strong: #b7c6bf;
+  --dm-divider: #e6ece8;
+
+  --dm-chart-prior: #5f8f80;
+  --dm-chart-current: #103b34;
+  --dm-chart-reference: #006854;
+  --dm-chart-missing: #8aa39b;
+
+  --dm-highlight: #fff3c4;
+  --dm-highlight-ink: #3d2c00;
+
+  --dm-focus: #006854;
+  --dm-focus-halo: #ffffff;
+
+  --dm-shadow-1: 0 1px 2px rgba(16, 37, 33, 0.06), 0 1px 1px rgba(16, 37, 33, 0.04);
+  --dm-shadow-2: 0 4px 14px rgba(16, 37, 33, 0.08), 0 1px 3px rgba(16, 37, 33, 0.06);
+  --dm-shadow-panel: -12px 0 40px rgba(16, 37, 33, 0.16);
+}
+
+[data-theme="dark"] {
+  --dm-canvas: #102521;
+  --dm-surface: #16302a;
+  --dm-surface-muted: #1c3932;
+  --dm-surface-sunken: #0c1d1a;
+  --dm-overlay: rgba(3, 10, 9, 0.62);
+
+  --dm-ink: #e8f4ef;
+  --dm-ink-muted: #bcd1ca;
+  --dm-ink-subtle: #a3bbb3;
+  --dm-ink-inverse: #0b231e;
+
+  --dm-nav: #0b1d19;
+  --dm-nav-ink: #e8f4ef;
+  --dm-nav-ink-muted: #a3bbb3;
+  --dm-nav-active: rgba(158, 233, 199, 0.14);
+  --dm-nav-hover: rgba(158, 233, 199, 0.08);
+  --dm-nav-border: rgba(158, 233, 199, 0.12);
+
+  --dm-action: #9ee9c7;
+  --dm-action-hover: #b8f0d6;
+  --dm-action-ink: #0b231e;
+  --dm-action-soft: #1f4438;
+  --dm-link: #9ee9c7;
+
+  --dm-positive: #9ee9c7;
+  --dm-positive-soft: #1f4438;
+  --dm-negative: #ffaaa1;
+  --dm-negative-soft: #4a2420;
+  --dm-warning: #f4cf7f;
+  --dm-warning-soft: #3d3218;
+  --dm-info-soft: #1d3540;
+
+  --dm-border: #2a4b42;
+  --dm-border-strong: #3f6559;
+  --dm-divider: #223f37;
+
+  --dm-chart-prior: #5fa08b;
+  --dm-chart-current: #9ee9c7;
+  --dm-chart-reference: #e8f4ef;
+  --dm-chart-missing: #6f8c83;
+
+  --dm-highlight: #4a3d12;
+  --dm-highlight-ink: #fff1c2;
+
+  --dm-focus: #9ee9c7;
+  --dm-focus-halo: #102521;
+
+  --dm-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --dm-shadow-2: 0 6px 18px rgba(0, 0, 0, 0.32);
+  --dm-shadow-panel: -12px 0 40px rgba(0, 0, 0, 0.45);
+}
+
+:root {
+  /* Type */
+  --dm-font: "DM Sans", "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system,
+    BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --dm-font-display: "DM Sans", "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui,
+    -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --dm-text-xs: 0.75rem;
+  --dm-text-sm: 0.8125rem;
+  --dm-text-md: 0.9375rem;
+  --dm-text-lg: 1.125rem;
+  --dm-text-xl: 1.5rem;
+  --dm-text-hero: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem);
+
+  /* Space (4 px grid) */
+  --dm-space-1: 0.25rem;
+  --dm-space-2: 0.5rem;
+  --dm-space-3: 0.75rem;
+  --dm-space-4: 1rem;
+  --dm-space-5: 1.25rem;
+  --dm-space-6: 1.5rem;
+  --dm-space-8: 2rem;
+  --dm-space-10: 2.5rem;
+
+  /* Shape */
+  --dm-radius-sm: 6px;
+  --dm-radius-md: 10px;
+  --dm-radius-lg: 14px;
+  --dm-radius-pill: 999px;
+  --dm-border-width: 1px;
+
+  /* Controls: 44 px touch targets for primary controls, never below 24 px */
+  --dm-target: 44px;
+  --dm-target-min: 24px;
+
+  /* Motion */
+  --dm-ease: cubic-bezier(0.2, 0, 0, 1);
+  --dm-duration-fast: 120ms;
+  --dm-duration: 200ms;
+  --dm-duration-slow: 280ms;
+
+  /* Layout */
+  --dm-rail-width: 15rem;
+  --dm-panel-width: 30rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dm-duration-fast: 0ms;
+    --dm-duration: 0ms;
+    --dm-duration-slow: 0ms;
+  }
+}
+
+/* Figures line up digit for digit. */
+.dm-num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* One focus treatment: a halo in the surface colour, then the focus ring. */
+.dm-focus:focus-visible,
+.dm-root :focus-visible {
+  outline: 2px solid var(--dm-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--dm-focus-halo);
+}
